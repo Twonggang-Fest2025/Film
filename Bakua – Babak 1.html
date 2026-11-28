@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bakua – Babak 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6efe2;--ink:#2d2118;--card:#fffaf0;--line:#d8c7a8;--acc:#b5381f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1511;--ink:#f4e9d6;--card:#2a211a;--line:#4a3b2d;--acc:#e0654b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1511;--ink:#f4e9d6;--card:#2a211a;--line:#4a3b2d;--acc:#e0654b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Baloo 2","Trebuchet MS",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:10px 12px 22px}
+#wrap{width:min(100%,860px)}
+#chip{font-weight:800;font-size:1.05rem;margin:2px 2px 8px}
+#stage{position:relative;border-radius:18px;overflow:hidden;border:3px solid var(--line)}
+svg{display:block;width:100%;height:auto}
+#s1,#s2{transition:stop-color 1.6s}
+#sun{transition:transform 3s ease-in-out}
+.win{fill:#ffd45e;opacity:var(--n)}
+.stars{opacity:max(0,calc((var(--n) - .5)*2));transition:opacity 1.5s}
+.mist{fill:#fff;opacity:var(--m);transition:opacity 2s}
+#nite{fill:#0a1030;opacity:calc(var(--n)*.5)}
+.ch{transition:transform 2.6s ease-in-out,opacity .7s}
+.lamp{opacity:var(--n)}
+.walk .in{animation:bob .45s ease-in-out infinite alternate}
+.jump .in{animation:jump .6s ease-in-out infinite alternate}
+.talk .in{animation:talk .35s ease-in-out 4 alternate}
+@keyframes bob{to{transform:translateY(-4px)}}
+@keyframes jump{to{transform:translateY(-18px)}}
+@keyframes talk{to{transform:scale(1.07,.96)}}
+#ov{position:absolute;inset:0;background:rgba(20,12,6,.62);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;text-align:center;padding:12px}
+#ov h1{margin:0;font-size:clamp(2.4rem,10vw,4.2rem);font-weight:800;letter-spacing:.04em}
+#ov p{margin:0;font-size:clamp(.95rem,3.6vw,1.2rem)}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible{outline:4px solid var(--acc);outline-offset:3px}
+#go{margin-top:10px;font-size:1.3rem;font-weight:800;padding:10px 30px;border:0;border-radius:999px;background:#f2b134;color:#2d2118;box-shadow:0 4px 0 #a9740c}
+#cap{background:var(--card);border:3px solid var(--line);border-radius:16px;margin-top:10px;padding:12px 16px;min-height:7.2em;font-size:clamp(1.05rem,3.8vw,1.3rem);line-height:1.45;display:flex;flex-direction:column;gap:6px}
+#who{align-self:flex-start;font-weight:800;font-size:.95rem;color:#fff;padding:1px 14px;border-radius:999px}
+#cap.nar #txt{font-style:italic}
+#ctl{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+#ctl button{font-size:1.15rem;font-weight:800;min-width:52px;padding:8px 16px;border-radius:14px;border:3px solid var(--line);background:var(--card);color:var(--ink)}
+#dots{display:flex;gap:8px;margin:0 6px}
+#dots button{min-width:0;width:16px;height:16px;padding:0;border-radius:50%;border:2px solid var(--ink);background:transparent}
+#dots button.on{background:var(--acc);border-color:var(--acc)}
+@media (prefers-reduced-motion:reduce){.walk .in,.jump .in,.talk .in{animation:none}.ch,#sun{transition-duration:.2s}}
+</style>
+</head>
+<body>
+<div id="wrap">
+<div id="chip"></div>
+<div id="stage">
+<svg id="sv" viewBox="0 0 800 450" style="--n:0;--m:.8" role="img" aria-label="Animasi kampung Minangkabau di kaki Gunung Talang">
+<defs>
+<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop id="s1" offset="0" stop-color="#8ec9f0"/><stop id="s2" offset="1" stop-color="#ffe6b0"/></linearGradient>
+<g id="rg"><path d="M10 78H110L104 40H16Z" fill="#8a5a33"/><path d="M-2 44Q8 22 22 6Q26 24 40 30H80Q94 24 98 6Q112 22 122 44Z" fill="#3b2a24"/><rect x="28" y="50" width="16" height="14" fill="#4a2f1a"/><rect class="win" x="28" y="50" width="16" height="14"/><rect x="76" y="50" width="16" height="14" fill="#4a2f1a"/><rect class="win" x="76" y="50" width="16" height="14"/><rect x="53" y="52" width="14" height="26" fill="#4a2f1a"/></g>
+</defs>
+<rect width="800" height="450" fill="url(#sk)"/>
+<g class="stars" fill="#fff"><circle cx="60" cy="40" r="2"/><circle cx="160" cy="80" r="1.6"/><circle cx="260" cy="30" r="2"/><circle cx="420" cy="60" r="1.8"/><circle cx="520" cy="25" r="2"/><circle cx="640" cy="70" r="2"/><circle cx="740" cy="30" r="1.6"/><circle cx="350" cy="95" r="1.5"/><circle cx="700" cy="120" r="1.6"/></g>
+<circle id="sun" cx="620" cy="0" r="34" fill="#fff3b0" style="transform:translateY(150px)"/>
+<path d="M60 340L300 120Q330 100 360 120L600 340Z" fill="#5d8a78"/>
+<path d="M268 150L300 120Q330 100 360 120L384 142Q330 162 268 150Z" fill="#7aa896"/>
+<ellipse class="mist" cx="330" cy="150" rx="150" ry="20"/>
+<ellipse class="mist" cx="330" cy="225" rx="230" ry="26"/>
+<path d="M0 332Q120 292 240 322T520 318T800 324V450H0Z" fill="#4c9a4f"/>
+<ellipse class="mist" cx="400" cy="318" rx="380" ry="16"/>
+<use href="#rg" transform="translate(30 255)"/><use href="#rg" transform="translate(190 262) scale(.85)"/><use href="#rg" transform="translate(440 258)"/><use href="#rg" transform="translate(580 262) scale(.9)"/>
+<path d="M0 348Q400 330 800 352V450H0Z" fill="#6dbb5a"/>
+<path d="M0 402Q400 382 800 412V450H0Z" fill="#c9a66b"/>
+<g><rect x="702" y="240" width="26" height="125" fill="#4a3326"/><circle cx="715" cy="225" r="56" fill="#2f6b3a"/><circle cx="668" cy="258" r="46" fill="#2a5f33"/><circle cx="764" cy="255" r="44" fill="#2a5f33"/><rect x="640" y="300" width="14" height="65" fill="#4a3326"/><circle cx="647" cy="290" r="34" fill="#2f6b3a"/></g>
+<rect id="nite" width="800" height="450"/>
+<g id="cast"></g>
+</svg>
+<div id="ov"><h1>BAKUA</h1><p>Mengangkat kearifan lokal Minangkabau<br>Gunung Talang, Kabupaten Solok</p><p>Babak 1: Awal Mula Hilangnya Sang Gadis</p><button id="go">Putar animasi</button></div>
+</div>
+<div id="cap"><span id="who"></span><span id="txt"></span></div>
+<div id="ctl"><button id="pv" aria-label="Panel sebelumnya">⏮</button><button id="pl" aria-label="Putar atau jeda">⏸</button><button id="nx" aria-label="Panel berikutnya">⏭</button><div id="dots"></div></div>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)};
+function ch(id,cloth,top,lg,lamp){
+  var b=lg?'M-12 -66H12L18 -6H-18Z':'M-13 -66H13L15 -26H-15Z';
+  var t={h:'<path d="M-14 -78A14 14 0 0 1 14 -78Z" fill="#1d1410"/><circle cx="12" cy="-90" r="4" fill="#e63946"/>',
+    p:'<path d="M-14 -78A14 14 0 0 1 14 -78Z" fill="#1d1410"/><rect x="-12" y="-96" width="24" height="9" rx="2" fill="#151515"/>',
+    d:'<path d="M-15 -82L0 -106L15 -82Z" fill="#1d1410"/><rect x="-15" y="-87" width="30" height="6" fill="#d4a017"/>',
+    k:'<path d="M-17 -64A17 18 0 0 1 17 -64V-62H-17Z" fill="#8e44ad"/>'}[top];
+  return '<g class="ch" id="c'+id+'" style="opacity:0"><g class="in"><rect x="-9" y="-26" width="6" height="26" fill="#5b3a29"/><rect x="3" y="-26" width="6" height="26" fill="#5b3a29"/><path d="'+b+'" fill="'+cloth+'"/><path d="M-12 -62L-19 -38M12 -62L19 -38" stroke="'+cloth+'" stroke-width="5" stroke-linecap="round"/><circle cy="-78" r="13" fill="#e8b98a"/>'+t+'<circle cx="-5" cy="-79" r="1.7" fill="#222"/><circle cx="5" cy="-79" r="1.7" fill="#222"/>'+(lamp?'<g class="lamp"><circle cx="26" cy="-34" r="18" fill="#ffd45e" opacity=".4"/><rect x="23" y="-41" width="6" height="10" fill="#ffb300"/></g>':'')+'</g></g>';
+}
+$('cast').innerHTML=ch('g','#e0457b','h',1)+ch('i','#7b3fa0','k',1)+ch('a','#2e7d4f','p',0,1)+ch('t1','#2f7de1','h',0)+ch('t2','#f0a020','h',1)+ch('d','#2b2b2b','d',1);
+var N={g:'Gadis',i:'Ibu',a:'Ayah',t1:'Teman 1',t2:'Teman 2',d:'Niniak mamak'};
+var NC={g:'#c2336a',i:'#7b3fa0',a:'#2e7d4f',t1:'#2f6fc2',t2:'#b8780d',d:'#444'};
+var S=[
+{t:'Suasana kampung di kaki Gunung Talang',sky:['#8ec9f0','#ffe6b0'],sun:150,n:0,m:.8,
+ cast:{i:[150,350,.7],a:[300,335,.65],t1:[470,342,.6],t2:[590,336,.6]},anim:{a:'walk',t1:'walk',t2:'walk'},
+ lines:[['','Di sebuah nagari yang berada di kaki Gunung Talang, hiduplah masyarakat Minangkabau yang masih memegang teguh adat dan tradisi leluhur.'],
+ ['','Di tengah suasana kampung yang damai, tersimpan berbagai cerita dan kepercayaan yang diwariskan secara turun-temurun.',{c:{i:[170,350,.7],a:[380,335,.65],t1:[420,342,.6],t2:[540,336,.6]}}]]},
+{t:'Perkenalan sang gadis',sky:['#86c3ee','#ffe0a6'],sun:175,n:0,m:.5,
+ cast:{g:[290,385,1.15],i:[520,385,1.25]},anim:{},
+ lines:[['','Di kampung itu, hiduplah seorang gadis yang dikenal ramah dan ceria. Seperti anak-anak seusianya, ia senang bermain bersama teman-temannya. Namun, terkadang kegembiraan membuatnya lupa akan waktu.'],
+ ['g','Mak, saya ingin bermain sebentar bersama teman-teman di luar.'],
+ ['i','Baiklah, tetapi jangan terlalu jauh dan ingat waktu. Kalau hari sudah mulai senja, segera pulang.'],
+ ['g','Iya, Mak.']]},
+{t:'Bermain bersama teman-teman',sky:['#7fb8e6','#ffd9a0'],sun:215,n:.05,m:.3,
+ cast:{g:[300,380,1.1],t1:[450,385,1.05],t2:[600,380,1.1]},anim:{g:'jump',t1:'jump',t2:'jump'},
+ lines:[['t1','Ayo, kita bermain lagi! Masih ada waktu.'],
+ ['g','Iya, sebentar lagi. Aku masih ingin bermain.'],
+ ['t2','Tapi sebentar lagi hari mulai gelap.'],
+ ['g','Tidak apa-apa, sebentar lagi aku pulang.'],
+ ['','Sore itu, mereka menghabiskan waktu dengan bermain dan bercanda. Sang gadis begitu menikmati kebersamaannya hingga tidak menyadari bahwa matahari perlahan mulai meninggalkan perkampungan.']]},
+{t:'Senja mulai tiba',sky:['#d9553f','#ffb36b'],sun:292,n:.5,m:.6,
+ cast:{g:[330,385,1.1],t1:[460,385,1.05],t2:[580,380,1.1]},anim:{},
+ lines:[['t1','Kami pulang dulu, ya. Hari sudah mulai gelap.'],
+ ['g','Iya, hati-hati di jalan!',{c:{g:[480,385,1.1],t1:[900,385,1.05],t2:[960,380,1.1]},a:{t1:'walk',t2:'walk'}}],
+ ['','Sore perlahan berganti malam. Satu per satu anak-anak kembali ke rumah masing-masing. Namun, sang gadis masih berada di luar hingga waktu terus berlalu.',{c:{g:[600,392,1]},a:{g:'walk'}}]]},
+{t:'Keluarga mulai gelisah',sky:['#0f1b3d','#2f3466'],sun:520,n:1,m:.4,
+ cast:{i:[250,385,1.3],a:[430,385,1.3]},anim:{},
+ lines:[['i','Pak, hari sudah malam. Mengapa anak kita belum juga pulang?'],
+ ['a','Biasanya dia sudah berada di rumah sebelum malam. Saya akan mencoba mencarinya.'],
+ ['i','Saya khawatir terjadi sesuatu dengannya.'],
+ ['a','Tenanglah. Kita akan berusaha menemukannya.'],
+ ['','Malam semakin larut, tetapi sang gadis belum juga kembali. Keluarga mulai diliputi kecemasan. Berbagai tempat telah dicoba untuk diperiksa, tetapi keberadaannya masih belum diketahui.']]},
+{t:'Keluarga meminta pertolongan niniak mamak',sky:['#0f1b3d','#2f3466'],sun:520,n:1,m:.4,
+ cast:{a:[320,385,1.3],d:[520,385,1.3]},anim:{},
+ lines:[['a','Datuk, kami datang untuk meminta pertolongan. Anak gadis kami belum pulang sejak sore tadi. Kami sudah berusaha mencarinya, tetapi belum menemukan keberadaannya.'],
+ ['d','Baiklah. Persoalan ini tidak boleh kita biarkan begitu saja. Kita akan bermusyawarah bersama para niniak mamak dan masyarakat untuk mencari jalan keluarnya.'],
+ ['a','Terima kasih, Datuk. Kami sangat berharap bantuan dari seluruh masyarakat.'],
+ ['','Kabar hilangnya sang gadis mulai menyebar di tengah masyarakat. Para tokoh adat kemudian sepakat untuk mengadakan musyawarah. Sebuah upaya pencarian pun akan dimulai, mengikuti tradisi yang telah diwariskan oleh masyarakat setempat.']]}
+];
+var IDS=['g','i','a','t1','t2','d'],P=0,L=0,playing=false,ended=false,tm=null;
+function cast(c,a){
+  IDS.forEach(function(id){
+    var e=$('c'+id),v=c[id];
+    if(v){
+      var tr='translate('+v[0]+'px,'+v[1]+'px) scale('+v[2]+')';
+      if(e.style.opacity!=='1'){e.style.transition='none';e.style.transform=tr;void e.getBoundingClientRect();e.style.transition=''}
+      e.style.transform=tr;e.style.opacity=1;
+    }else{e.style.opacity=0}
+    e.classList.remove('walk','jump');
+    if(a[id])e.classList.add(a[id]);
+  });
+}
+function panel(p){
+  P=p;ended=false;var s=S[p];
+  $('s1').style.stopColor=s.sky[0];$('s2').style.stopColor=s.sky[1];
+  $('sun').style.transform='translateY('+s.sun+'px)';
+  $('sv').style.setProperty('--n',s.n);$('sv').style.setProperty('--m',s.m);
+  s.cur={c:s.cast,a:s.anim};
+  cast(s.cast,s.anim);
+  $('chip').textContent='Panel '+(p+1)+' dari 6: '+s.t;
+  var d=document.querySelectorAll('#dots button');
+  d.forEach(function(b,i){b.className=i===p?'on':''});
+  line(0);
+}
+function line(l){
+  clearTimeout(tm);L=l;var s=S[P],ln=s.lines[l];
+  if(ln[2]){cast(ln[2].c?Object.assign({},s.cur.c,ln[2].c):s.cur.c,ln[2].a?Object.assign({},ln[2].a):s.cur.a);if(ln[2].c)s.cur.c=Object.assign({},s.cur.c,ln[2].c);if(ln[2].a)s.cur.a=ln[2].a}
+  var w=$('who');
+  if(ln[0]){w.style.display='';w.textContent=N[ln[0]];w.style.background=NC[ln[0]];$('cap').className=''}
+  else{w.style.display='none';$('cap').className='nar'}
+  $('txt').textContent=ln[1];
+  IDS.forEach(function(id){$('c'+id).classList.remove('talk')});
+  if(ln[0]){var e=$('c'+ln[0]);void e.getBoundingClientRect();e.classList.add('talk')}
+  if(playing)tm=setTimeout(next,1800+ln[1].length*48);
+}
+function next(){
+  var s=S[P];
+  if(L+1<s.lines.length)line(L+1);
+  else if(P+1<S.length)panel(P+1);
+  else finish();
+}
+function finish(){
+  clearTimeout(tm);playing=false;ended=true;
+  IDS.forEach(function(id){$('c'+id).classList.remove('talk')});
+  var w=$('who');w.style.display='none';$('cap').className='nar';
+  $('txt').textContent='Bersambung ke Babak 2: Musyawarah Adat dan Dimulainya Tradisi Bakua.';
+  $('pl').textContent='↻';
+}
+function setPlay(v){playing=v;$('pl').textContent=v?'⏸':'▶';if(v)line(L);else clearTimeout(tm)}
+$('go').onclick=function(){$('ov').style.display='none';setPlay(true)};
+$('pl').onclick=function(){if(ended){panel(0);setPlay(true)}else setPlay(!playing)};
+$('nx').onclick=function(){if(P+1<S.length)panel(P+1)};
+$('pv').onclick=function(){panel(Math.max(0,P-1))};
+S.forEach(function(s,i){
+  var b=document.createElement('button');b.setAttribute('aria-label','Panel '+(i+1));
+  b.onclick=function(){panel(i)};$('dots').appendChild(b);
+});
+panel(0);clearTimeout(tm);$('pl').textContent='▶';
+</script>
+</body>
+</html>
